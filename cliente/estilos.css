@@ -118,14 +118,24 @@ body {
   transform: translateY(-2px);
   border-color: var(--neon);
 }
-.producto .icono {
-  height: 90px;
-  display: grid;
-  place-items: center;
-  font-size: 2.4rem;
+.producto .foto {
+  aspect-ratio: 4 / 3;
   border-radius: .5rem;
+  overflow: hidden;
   margin-bottom: .75rem;
   background: linear-gradient(135deg, rgba(178, 107, 255, .18), rgba(52, 230, 196, .12));
+}
+.producto .foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .25s;
+}
+.producto:hover .foto img { transform: scale(1.05); }
+.producto .foto.sin-foto {
+  display: grid;
+  place-items: center;
+  font-size: 2.6rem;
 }
 .producto .card-title { font-size: 1rem; font-weight: 700; margin-bottom: .2rem; }
 .producto .descripcion { font-size: .8rem; color: var(--texto-suave); min-height: 2.4em; }

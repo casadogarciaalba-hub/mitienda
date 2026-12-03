@@ -129,7 +129,7 @@ async function cargarCatalogo() {
   try {
     [categorias, productos] = await Promise.all([
       api('categorias?select=id,nombre&order=id'),
-      api('productos?select=id,nombre,descripcion,precio,stock,categoria_id&order=id')
+      api('productos?select=id,nombre,descripcion,precio,stock,categoria_id,imagen&order=id')
     ]);
     productos.forEach((p) => { p.precio = Number(p.precio); });
   } catch (err) {
@@ -280,7 +280,7 @@ function pintarProductos() {
     col.innerHTML = `
       <div class="card producto">
         <div class="card-body d-flex flex-column">
-          <div class="icono" aria-hidden="true">${icono(p)}</div>
+          <div class="foto"></div>
           <h3 class="card-title"></h3>
           <p class="descripcion mb-1"></p>
           <p class="valoracion ${val.hay ? '' : 'sin'} mb-2">${val.texto}</p>
@@ -294,9 +294,25 @@ function pintarProductos() {
       </div>`;
     col.querySelector('.card-title').textContent = p.nombre;
     col.querySelector('.descripcion').textContent = p.descripcion || '';
+    pintarFoto(col.querySelector('.foto'), p);
     col.querySelector('button').addEventListener('click', () => trabajar(() => anadir(p.id)));
     zona.append(col);
   }
+}
+
+// Foto del producto; si no tiene o no carga, se ve el icono de su categoría
+function pintarFoto(caja, p) {
+  const ponerIcono = () => {
+    caja.classList.add('sin-foto');
+    caja.innerHTML = `<span aria-hidden="true">${icono(p)}</span>`;
+  };
+  if (!p.imagen) { ponerIcono(); return; }
+  const img = document.createElement('img');
+  img.src = p.imagen;
+  img.alt = p.nombre;
+  img.loading = 'lazy';
+  img.addEventListener('error', ponerIcono, { once: true });
+  caja.append(img);
 }
 
 function lineasConProducto() {
