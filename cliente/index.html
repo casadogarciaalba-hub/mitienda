@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MiTienda Vapers</title>
+  <meta name="description" content="Vapers, pods y líquidos con entrega en mano. Solo mayores de 18 años.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <nav class="navbar sticky-top barra">
+    <div class="container">
+      <span class="navbar-brand marca">Mi<span>Tienda</span> <small>vapers</small></span>
+
+      <div class="d-flex align-items-center gap-2">
+        <div class="dropdown">
+          <button id="btn-cliente" class="btn btn-outline-light btn-sm dropdown-toggle" type="button"
+                  data-bs-toggle="dropdown" aria-expanded="false">Cargando…</button>
+          <ul id="lista-clientes" class="dropdown-menu dropdown-menu-end"></ul>
+        </div>
+        <a href="#carrito" class="btn btn-neon btn-sm">Carrito (<span id="contador">0</span>)</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Portada -->
+  <header class="portada">
+    <div class="container">
+      <h1>Tu vaper, <span>en mano</span>.</h1>
+      <p>Haz el pedido, elige día y hora y te lo entrego yo en persona. Sin envíos, sin esperas.</p>
+      <div class="pasos">
+        <span>1 · Elige</span><span>2 · Reserva tu cita</span><span>3 · Pagas al recogerlo</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-4">
+    <div id="avisos" class="avisos"></div>
+
+    <!-- Pestañas: tienda / mis pedidos -->
+    <ul class="nav nav-tabs mb-3" role="tablist">
+      <li class="nav-item"><button id="tab-tienda" class="nav-link active" type="button">Tienda</button></li>
+      <li class="nav-item"><button id="tab-pedidos" class="nav-link" type="button">Mis pedidos</button></li>
+    </ul>
+
+    <!-- TIENDA -->
+    <section id="vista-tienda" class="row g-4">
+      <div class="col-lg-8">
+        <ul id="categorias" class="nav nav-pills gap-2 mb-3"></ul>
+        <div id="productos" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3"></div>
+      </div>
+
+      <aside class="col-lg-4">
+        <div id="carrito" class="card carrito">
+          <div class="card-body">
+            <h2 class="h6 fw-bold mb-3">Carrito</h2>
+            <ul id="lineas" class="list-unstyled mb-2"></ul>
+            <div class="d-flex justify-content-between fw-bold border-top pt-2">
+              <span>Total</span><span id="total">0,00 €</span>
+            </div>
+            <button id="btn-comprar" class="btn btn-neon w-100 mt-3" disabled>Comprar y reservar entrega</button>
+            <p class="nota mt-2 mb-0">Pagas en efectivo o Bizum cuando te lo entrego.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- MIS PEDIDOS -->
+    <section id="vista-pedidos" class="d-none">
+      <div id="pedidos"></div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="container">
+      <p class="mb-1"><strong>Solo mayores de 18 años.</strong> Productos con nicotina: la nicotina es una sustancia muy adictiva.</p>
+      <p class="mb-0">MiTienda Vapers · Entrega en mano · Práctica DWEC 2.º DAW</p>
+    </div>
+  </footer>
+
+  <!-- Modal: mayoría de edad -->
+  <div class="modal fade" id="modal-edad" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="titulo-edad">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center">
+        <div class="modal-body p-4">
+          <h2 id="titulo-edad" class="h4 mb-2">¿Eres mayor de 18 años?</h2>
+          <p class="text-secondary">Esta tienda vende productos con nicotina. Solo pueden entrar y comprar mayores de edad.</p>
+          <div class="d-flex gap-2 justify-content-center">
+            <button id="edad-si" type="button" class="btn btn-neon">Sí, tengo 18 o más</button>
+            <button id="edad-no" type="button" class="btn btn-outline-light">No</button>
+          </div>
+          <p id="edad-fuera" class="text-danger mt-3 mb-0 d-none">Lo sentimos, no puedes acceder a esta tienda.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: nuevo cliente -->
+  <div class="modal fade" id="modal-registro" tabindex="-1" aria-labelledby="titulo-registro">
+    <div class="modal-dialog modal-dialog-centered">
+      <form id="form-registro" class="modal-content" novalidate>
+        <div class="modal-header">
+          <h2 id="titulo-registro" class="modal-title h5">Soy nuevo</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <label class="form-label" for="reg-nombre">Nombre y apellido</label>
+          <input id="reg-nombre" class="form-control mb-2" required maxlength="80">
+          <label class="form-label" for="reg-email">Correo</label>
+          <input id="reg-email" type="email" class="form-control mb-2" required maxlength="120">
+          <label class="form-label" for="reg-telefono">Teléfono (para quedar contigo)</label>
+          <input id="reg-telefono" type="tel" class="form-control" required pattern="[0-9 +]{9,15}" maxlength="15">
+          <div id="reg-error" class="text-danger small mt-2"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-neon">Crear cuenta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: comprar y reservar cita -->
+  <div class="modal fade" id="modal-compra" tabindex="-1" aria-labelledby="titulo-compra">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <form id="form-compra" class="modal-content" novalidate>
+        <div class="modal-header">
+          <h2 id="titulo-compra" class="modal-title h5">Reserva tu entrega en mano</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="compra-nombre">Nombre</label>
+              <input id="compra-nombre" class="form-control" required maxlength="80">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="compra-telefono">Teléfono</label>
+              <input id="compra-telefono" type="tel" class="form-control" required pattern="[0-9 +]{9,15}" maxlength="15">
+            </div>
+          </div>
+          <p class="form-label mt-3 mb-2">Elige día y hora</p>
+          <div id="huecos" class="huecos"></div>
+          <label class="form-label mt-3" for="compra-notas">Notas (opcional)</label>
+          <textarea id="compra-notas" class="form-control" rows="2" maxlength="300"
+                    placeholder="Ej.: mejor cerca de la estación"></textarea>
+          <div id="compra-resumen" class="resumen mt-3"></div>
+          <div id="compra-error" class="text-danger small mt-2"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-neon">Confirmar pedido</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: pedido hecho -->
+  <div class="modal fade" id="modal-hecho" tabindex="-1" aria-labelledby="titulo-hecho">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="titulo-hecho" class="modal-title h5">¡Pedido reservado!</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div id="hecho-texto"></div>
+          <div id="hecho-contacto" class="d-grid gap-2 mt-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+:root {
+  --fondo: #0d0b14;
+  --panel: #16131f;
+  --borde: #2a2438;
+  --neon: #b26bff;
+  --neon-2: #34e6c4;
+  --texto-suave: #a59fb5;
+}
+
+body {
+  background: var(--fondo);
+  color: #ece8f5;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Barra y marca */
+.barra {
+  background: rgba(13, 11, 20, .85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--borde);
+}
+.marca {
+  font-weight: 800;
+  letter-spacing: -.5px;
+  color: #fff !important;
+}
+.marca span { color: var(--neon); }
+.marca small {
+  font-size: .7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--neon-2);
+  margin-left: .25rem;
+}
+
+/* Botón principal */
+.btn-neon {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--neon);
+  --bs-btn-border-color: var(--neon);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #9a4ff0;
+  --bs-btn-hover-border-color: #9a4ff0;
+  --bs-btn-disabled-bg: #4a3a63;
+  --bs-btn-disabled-border-color: #4a3a63;
+  font-weight: 600;
+  box-shadow: 0 0 18px rgba(178, 107, 255, .35);
+}
+
+/* Portada */
+.portada {
+  padding: 3.5rem 0 2.5rem;
+  background:
+    radial-gradient(600px 240px at 15% 0%, rgba(178, 107, 255, .35), transparent 70%),
+    radial-gradient(500px 220px at 90% 30%, rgba(52, 230, 196, .22), transparent 70%);
+  border-bottom: 1px solid var(--borde);
+}
+.portada h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+.portada h1 span {
+  background: linear-gradient(90deg, var(--neon), var(--neon-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.portada p { color: var(--texto-suave); max-width: 36rem; }
+.pasos { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pasos span {
+  border: 1px solid var(--borde);
+  background: var(--panel);
+  border-radius: 999px;
+  padding: .3rem .8rem;
+  font-size: .85rem;
+}
+
+/* Pestañas y categorías */
+.nav-tabs { border-color: var(--borde); }
+.nav-tabs .nav-link,
+.nav-tabs .nav-link:hover {
+  color: var(--texto-suave);
+  border-color: transparent;
+  background: none;
+}
+.nav-tabs .nav-link.active {
+  background: var(--panel);
+  border-color: var(--borde) var(--borde) var(--panel);
+  box-shadow: inset 0 2px 0 var(--neon);
+  color: #fff;
+  font-weight: 600;
+}
+#categorias .nav-link {
+  padding: .3rem .9rem;
+  font-size: .875rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  color: #ddd;
+}
+#categorias .nav-link.active {
+  background: var(--neon);
+  border-color: var(--neon);
+  color: #fff;
+}
+
+/* Tarjetas de producto */
+.card {
+  background: var(--panel);
+  border-color: var(--borde);
+}
+.producto {
+  height: 100%;
+  transition: transform .15s, border-color .15s;
+}
+.producto:hover {
+  transform: translateY(-2px);
+  border-color: var(--neon);
+}
+.producto .icono {
+  height: 90px;
+  display: grid;
+  place-items: center;
+  font-size: 2.4rem;
+  border-radius: .5rem;
+  margin-bottom: .75rem;
+  background: linear-gradient(135deg, rgba(178, 107, 255, .18), rgba(52, 230, 196, .12));
+}
+.producto .card-title { font-size: 1rem; font-weight: 700; margin-bottom: .2rem; }
+.producto .descripcion { font-size: .8rem; color: var(--texto-suave); min-height: 2.4em; }
+.producto .precio { font-weight: 800; font-size: 1.1rem; }
+.producto .agotado { color: #ff6b8a; font-size: .8rem; font-weight: 600; }
+.valoracion { font-size: .8rem; color: #ffd166; }
+.valoracion.sin { color: var(--texto-suave); }
+
+/* Carrito */
+.carrito { position: sticky; top: 4.5rem; }
+.linea {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .875rem;
+  padding: .4rem 0;
+}
+.linea .nombre { flex: 1; color: var(--neon-2); }
+.cantidad {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--borde);
+  border-radius: .3rem;
+}
+.cantidad button {
+  border: 0;
+  background: none;
+  color: #fff;
+  padding: 0 .5rem;
+  line-height: 1.5;
+}
+.cantidad span { min-width: 1.4rem; text-align: center; }
+.linea .subtotal { min-width: 4.5rem; text-align: right; }
+.linea .quitar {
+  border: 0;
+  background: none;
+  color: #ff6b8a;
+  font-weight: 700;
+  padding: 0 .25rem;
+}
+.vacio, .nota { color: var(--texto-suave); font-size: .875rem; }
+
+/* Avisos */
+.avisos .alert { border-radius: .6rem; }
+
+/* Huecos (citas) */
+.huecos { display: grid; gap: .75rem; max-height: 260px; overflow: auto; }
+.dia h3 {
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--texto-suave);
+  margin-bottom: .35rem;
+}
+.horas { display: flex; flex-wrap: wrap; gap: .4rem; }
+.horas input { display: none; }
+.horas label {
+  border: 1px solid var(--borde);
+  border-radius: .4rem;
+  padding: .3rem .7rem;
+  cursor: pointer;
+  font-size: .9rem;
+}
+.horas input:checked + label {
+  background: var(--neon);
+  border-color: var(--neon);
+  color: #fff;
+}
+.resumen {
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: .5rem;
+  padding: .75rem;
+  font-size: .9rem;
+}
+
+/* Mis pedidos */
+.pedido { margin-bottom: 1rem; }
+.pedido .cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: .5rem;
+}
+.pedido .fecha { font-weight: 700; }
+.pedido .cita { color: var(--neon-2); font-size: .85rem; }
+.pedido table {
+  font-size: .9rem;
+  --bs-table-bg: transparent;
+  --bs-table-border-color: var(--borde);
+}
+.estrellas button {
+  border: 0;
+  background: none;
+  padding: 0 .1rem;
+  font-size: 1.15rem;
+  color: #554c68;
+  line-height: 1;
+}
+.estrellas button.on { color: #ffd166; }
+.estrellas button:hover { transform: scale(1.15); }
+
+.pie {
+  border-top: 1px solid var(--borde);
+  color: var(--texto-suave);
+  font-size: .8rem;
+  padding: 1.5rem 0;
+  margin-top: 2rem;
+}
+
+.ocupado button { pointer-events: none; opacity: .6; }
+
+/* Ventanas */
+.modal-content {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+}
+.modal-header, .modal-footer { border-color: var(--borde); }
+.form-control {
+  background: var(--fondo);
+  border-color: var(--borde);
+}
