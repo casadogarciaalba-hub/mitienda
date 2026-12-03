@@ -29,6 +29,16 @@ from (values
 ) as v(id, nombre, descripcion, cat)
 where p.id = v.id;
 
+-- Fotos de los productos (están en cliente/img/)
+update productos p set imagen = 'img/' || v.archivo || '.svg'
+from (values
+  ( 1, 'kit-pod-nova'), ( 2, 'kit-pod-pro'), ( 3, 'kit-box-mod-200'), ( 4, 'kit-pod-mini'),
+  ( 5, 'kit-avanzado-tanque'), ( 6, 'sales-sandia-ice'), ( 7, 'kit-mod-compacto'),
+  ( 8, 'pack-desechables-surtido'), ( 9, 'pack-desechables-ice'), (10, 'pack-liquidos'),
+  (11, 'cartuchos-x3'), (12, 'cargador-18650')
+) as v(id, archivo)
+where p.id = v.id;
+
 -- Clientes de prueba (los de la reunión con Carmen)
 update clientes set telefono = '600 000 001' where id = 1;                                   -- Lucía Martín
 update clientes set nombre = 'Mario Sánchez', email = 'mario.sanchez@correo.es', telefono = '600 000 002' where id = 2;

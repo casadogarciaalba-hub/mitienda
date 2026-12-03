@@ -18,6 +18,9 @@ alter table clientes add column if not exists telefono text;
 alter table carritos add column if not exists fecha_compra timestamptz;
 alter table carritos add column if not exists notas text;
 
+-- PRODUCTO: foto del producto (ruta dentro de cliente/, p. ej. img/kit-pod-nova.svg)
+alter table productos add column if not exists imagen text;
+
 -- CONTIENE: precio que se pagó (si luego cambia el precio, el pedido no cambia)
 alter table carrito_productos add column if not exists precio_unitario numeric(10, 2);
 
