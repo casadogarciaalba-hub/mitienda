@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<defs>
+<radialGradient id="fondo" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#b26bff" stop-opacity=".55"/><stop offset=".55" stop-color="#1a1428"/><stop offset="1" stop-color="#0d0b14"/></radialGradient>
+<linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#2b2638"/><stop offset=".45" stop-color="#5a5370"/><stop offset="1" stop-color="#1c1828"/></linearGradient>
+<linearGradient id="col" x1="0" x2="1"><stop offset="0" stop-color="#7c4dff" stop-opacity=".75"/><stop offset=".4" stop-color="#7c4dff"/><stop offset="1" stop-color="#b26bff"/></linearGradient>
+<linearGradient id="vidrio" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<rect width="400" height="300" fill="url(#fondo)"/>
+<ellipse cx="200" cy="262" rx="110" ry="12" fill="#000" opacity=".45"/>
+<circle cx="200" cy="160" r="80" fill="#b26bff" opacity=".35" filter="url(#glow)"/><rect x="179.0" y="54" width="42" height="40" rx="12" fill="#151220"/>
+<rect x="169.0" y="80" width="62" height="170" rx="29.0" fill="url(#col)"/>
+<rect x="175.0" y="90" width="10" height="140" rx="5" fill="#fff" opacity=".18"/>
+<circle cx="200" cy="185.4" r="6" fill="#0d0b14" opacity=".55"/>
+<rect x="186" y="228" width="28" height="4" rx="2" fill="#34e6c4" opacity=".9"/>
+</svg>

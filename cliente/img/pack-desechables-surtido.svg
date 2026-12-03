@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<defs>
+<radialGradient id="fondo" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#ffd166" stop-opacity=".55"/><stop offset=".55" stop-color="#1a1428"/><stop offset="1" stop-color="#0d0b14"/></radialGradient>
+<linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#2b2638"/><stop offset=".45" stop-color="#5a5370"/><stop offset="1" stop-color="#1c1828"/></linearGradient>
+<linearGradient id="col" x1="0" x2="1"><stop offset="0" stop-color="#ff5e8a" stop-opacity=".75"/><stop offset=".4" stop-color="#ff5e8a"/><stop offset="1" stop-color="#ffd166"/></linearGradient>
+<linearGradient id="vidrio" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<rect width="400" height="300" fill="url(#fondo)"/>
+<ellipse cx="200" cy="262" rx="110" ry="12" fill="#000" opacity=".45"/>
+<circle cx="200" cy="160" r="80" fill="#ffd166" opacity=".35" filter="url(#glow)"/><g transform="rotate(-10 150 250)">
+<rect x="132.0" y="70" width="36" height="180" rx="18.0" fill="#ffb703"/>
+<rect x="132.0" y="70" width="36" height="180" rx="18.0" fill="url(#vidrio)"/>
+<rect x="136.0" y="169.0" width="28" height="22" rx="4" fill="#0d0b14" opacity=".35"/>
+<rect x="142" y="56" width="16" height="20" rx="6" fill="#151220"/></g><g transform="rotate(0 200 250)">
+<rect x="182.0" y="70" width="36" height="180" rx="18.0" fill="#ff5e8a"/>
+<rect x="182.0" y="70" width="36" height="180" rx="18.0" fill="url(#vidrio)"/>
+<rect x="186.0" y="169.0" width="28" height="22" rx="4" fill="#0d0b14" opacity=".35"/>
+<rect x="192" y="56" width="16" height="20" rx="6" fill="#151220"/></g><g transform="rotate(10 250 250)">
+<rect x="232.0" y="70" width="36" height="180" rx="18.0" fill="#8338ec"/>
+<rect x="232.0" y="70" width="36" height="180" rx="18.0" fill="url(#vidrio)"/>
+<rect x="236.0" y="169.0" width="28" height="22" rx="4" fill="#0d0b14" opacity=".35"/>
+<rect x="242" y="56" width="16" height="20" rx="6" fill="#151220"/></g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<defs>
+<radialGradient id="fondo" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#ff5e8a" stop-opacity=".55"/><stop offset=".55" stop-color="#1a1428"/><stop offset="1" stop-color="#0d0b14"/></radialGradient>
+<linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#2b2638"/><stop offset=".45" stop-color="#5a5370"/><stop offset="1" stop-color="#1c1828"/></linearGradient>
+<linearGradient id="col" x1="0" x2="1"><stop offset="0" stop-color="#34e6c4" stop-opacity=".75"/><stop offset=".4" stop-color="#34e6c4"/><stop offset="1" stop-color="#ff5e8a"/></linearGradient>
+<linearGradient id="vidrio" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<rect width="400" height="300" fill="url(#fondo)"/>
+<ellipse cx="200" cy="262" rx="110" ry="12" fill="#000" opacity=".45"/>
+<circle cx="200" cy="160" r="80" fill="#ff5e8a" opacity=".35" filter="url(#glow)"/><rect x="165.0" y="130" width="70" height="120" rx="14" fill="#ff5e8a" opacity=".85"/>
+<rect x="165.0" y="130" width="70" height="120" rx="14" fill="url(#vidrio)"/>
+<rect x="171.0" y="160" width="58" height="54.0" rx="6" fill="#f5f0ff"/>
+<text x="200" y="190.0" font-family="Arial" font-size="11" font-weight="700" fill="#2a2438" text-anchor="middle">SANDÍA ICE</text>
+<rect x="180.4" y="104" width="39.2" height="28" rx="6" fill="#151220"/>
+<path d="M194 104 L197 80 L203 80 L206 104 Z" fill="#151220"/>
+</svg>
